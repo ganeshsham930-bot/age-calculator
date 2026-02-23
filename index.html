@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Age Calculator</title>
+
+<style>
+:root {
+    --primary: #6366f1;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #111827;
+}
+
+.dark {
+    --bg: #111827;
+    --card: #1f2937;
+    --text: #f3f4f6;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    transition: 0.3s;
+}
+
+.container {
+    background: var(--card);
+    padding: 30px;
+    width: 450px;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.results div {
+    margin: 8px 0;
+    font-weight: bold;
+}
+
+.toggle {
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Age Calculator</h1>
+    <input type="date" id="dob">
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="results" id="results"></div>
+
+   
+
+<script>
+let interval;
+
+function calculateAge() {
+    const dobInput = document.getElementById("dob").value;
+    if (!dobInput) {
+        alert("Please select your birth date.");
+        return;
+    }
+
+    const birthDate = new Date(dobInput);
+    if (interval) clearInterval(interval);
+
+    function updateAge() {
+        const now = new Date();
+        const diff = now - birthDate;
+
+        const seconds = Math.floor(diff / 1000);
+        const minutes = Math.floor(seconds / 60);
+        const hours = Math.floor(minutes / 60);
+        const days = Math.floor(hours / 24);
+        const weeks = Math.floor(days / 7);
+        const months = Math.floor(days / 30.4375);
+        const years = Math.floor(days / 365.25);
+
+        document.getElementById("results").innerHTML = `
+            <div>Years: ${years}</div>
+            <div>Months: ${months}</div>
+            <div>Weeks: ${weeks}</div>
+            <div>Days: ${days}</div>
+            <div>Hours: ${hours}</div>
+            <div>Minutes: ${minutes}</div>
+            <div>Seconds: ${seconds}</div>
+        `;
+    }
+
+    updateAge();
+    interval = setInterval(updateAge, 1000);
+}
+
+
+</script>
+
+</body>
+</html>
